@@ -1,0 +1,5 @@
+# build output and runtime files
+*.exe
+*.pdb
+HwOverlay.log
+HwOverlay.hidden
