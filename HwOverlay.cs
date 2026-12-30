@@ -520,7 +520,7 @@ namespace HwOverlay
             new[] { "Total CPU Usage" },
             new[] { "CPU (Tctl/Tdie)", "CPU (Tdie)", "CPU Package", "CPU (Tctl)" },
             null, // clock: busiest thread's effective clock (falls back to the highest "Core N Clock")
-            new[] { "CPU VDDCR_VDD Voltage (SVI3 TFN)", "CPU Core Voltage (SVI2 TFN)", "Vcore", "CPU Core Voltage" },
+            new[] { "CPU VDDCR_VDD Voltage (SVI3 TFN)", "CPU Core Voltage (SVI2 TFN)", "Vcore", "CPU Core Voltage", "CPU DLVRin Vcore" },
             new[] { "CPU Package Power", "CPU PPT" },
         };
         static readonly string[][] GpuLabels =
@@ -534,8 +534,9 @@ namespace HwOverlay
         static readonly string[] FieldNames = { "usage", "temp", "clock", "voltage", "power" };
         // Effective clock = real average including sleep, so it shows how hard the CPU is working;
         // "Core N Clock" is only the clock a core runs at when awake (sits at ~4980 MHz at idle).
-        static readonly Regex EffectiveClockLabel = new Regex(@"^Core \d+ T\d+ Effective Clock$", RegexOptions.CultureInvariant);
-        static readonly Regex CoreClockLabel = new Regex(@"^Core \d+ Clock\b", RegexOptions.CultureInvariant);
+        // AMD: "Core 0 T0 Effective Clock"; Intel hybrid: "P-core 0 Effective Clock" (" T0" with Hyper-Threading).
+        static readonly Regex EffectiveClockLabel = new Regex(@"^(?:[PE]-core|Core) \d+(?: T\d+)? Effective Clock$", RegexOptions.CultureInvariant);
+        static readonly Regex CoreClockLabel = new Regex(@"^(?:[PE]-core|Core) \d+ Clock\b", RegexOptions.CultureInvariant);
 
         public readonly double[] Values = new double[2 * Fields];
         public HwState State = HwState.Waiting;

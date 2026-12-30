@@ -34,9 +34,9 @@ build.cmd
 | 항목 | CPU | GPU |
 |---|---|---|
 | 사용률 | Total CPU Usage | GPU Core Load |
-| 온도 | CPU (Tctl/Tdie) | GPU Temperature |
+| 온도 | CPU (Tctl/Tdie) → CPU Package | GPU Temperature |
 | 클럭 | 가장 바쁜 스레드의 유효 클럭 (없으면 최고 코어 클럭) | GPU Clock |
-| 전압 | CPU VDDCR_VDD (SVI3) → SVI2 → Vcore | GPU Core Voltage |
+| 전압 | CPU VDDCR_VDD (SVI3) → SVI2 → Vcore → CPU DLVRin Vcore (Intel) | GPU Core Voltage |
 | 전력 | CPU Package Power → CPU PPT | GPU Power |
 
 HWiNFO의 원래 영어 라벨로 값을 찾기 때문에 HWiNFO 표시 언어와 상관없다. HWiNFO가 센서 순서를 바꾸면 자동으로 다시 찾는다.
